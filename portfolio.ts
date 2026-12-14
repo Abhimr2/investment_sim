@@ -1,4 +1,5 @@
 import { createInterface } from "node:readline/promises";
+import { calculateEndingBalance } from "./calculator.ts";
 
 const terminal = createInterface({
   input: process.stdin,
@@ -31,20 +32,7 @@ if(amountText === "" || !Number.isFinite(balance) || balance <= 0) {
       } else if ((cashSplit + bondSplit + stockSplit) !== 100) {
         console.log(`The percentages must add up to 100. Your's add up to ${cashSplit + bondSplit + stockSplit}.`);
       } else {
-        const stockPortion = balance * (stockSplit * 0.01);
-        const bondPortion = balance * (bondSplit * 0.01);
-        const cashPortion = balance * (cashSplit * 0.01);
-
-        const stockTurn = -0.3;
-        const bondTurn = -0.1;
-        const cashTurn = 0;
-
-        const endStock = stockPortion * (1 + stockTurn);
-        const endBond = bondPortion * (1 + bondTurn);
-        const endCash = cashPortion * (1 + cashTurn);
-
-        const endBalance = endStock + endBond + endCash;
-
+        const endBalance = calculateEndingBalance(balance, stockSplit, bondSplit, cashSplit);
         console.log(endBalance);
       }
     }
